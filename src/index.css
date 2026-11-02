@@ -66,24 +66,35 @@ body {
   border-right: 2px solid #a855f7;
 }
 
-/* Crisp white background highlight with deep dark text and luminous glow */
+/* Minimal subtle light glow behind the name on hover */
 .name-glow {
+  position: relative;
   display: inline-block;
   cursor: pointer;
-  padding: 0.08em 0.35em;
-  margin: -0.08em -0.35em;
-  border-radius: 4px;
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.name-glow::before {
+  content: "";
+  position: absolute;
+  inset: -6px -16px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 72%);
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: -1;
 }
 
 .name-glow:hover {
-  background-color: #ffffff;
-  color: #08090c !important;
-  box-shadow:
-    0 0 25px rgba(255, 255, 255, 0.85),
-    0 0 50px rgba(168, 85, 247, 0.5),
-    0 0 75px rgba(168, 85, 247, 0.25);
-  transform: translateY(-2px);
+  color: #ffffff !important;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.75),
+    0 0 22px rgba(255, 255, 255, 0.35);
+}
+
+.name-glow:hover::before {
+  opacity: 1;
 }
 
 @media (pointer: fine) {

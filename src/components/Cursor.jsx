@@ -47,20 +47,20 @@ export default function Cursor() {
 
     // Spawn smoke puff particles
     const spawnSmoke = (x, y, isOverName = false) => {
-      const count = isOverName ? 4 : 3
+      const count = isOverName ? 2 : 3
       for (let i = 0; i < count; i += 1) {
         const angle = Math.random() * Math.PI * 2
-        const speed = Math.random() * 0.8 + 0.3
+        const speed = Math.random() * 0.7 + 0.25
         particles.push({
-          x: x + (Math.random() - 0.5) * 8,
-          y: y + (Math.random() - 0.5) * 8,
+          x: x + (Math.random() - 0.5) * 6,
+          y: y + (Math.random() - 0.5) * 6,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.45,
-          radius: isOverName ? Math.random() * 7 + 7 : Math.random() * 5 + 6,
-          maxRadius: isOverName ? Math.random() * 32 + 22 : Math.random() * 26 + 18,
-          growthRate: Math.random() * 0.45 + 0.3,
-          alpha: isOverName ? Math.random() * 0.55 + 0.45 : Math.random() * 0.4 + 0.3,
-          decay: Math.random() * 0.009 + 0.007,
+          vy: Math.sin(angle) * speed - 0.35,
+          radius: isOverName ? Math.random() * 4 + 4 : Math.random() * 5 + 6,
+          maxRadius: isOverName ? Math.random() * 18 + 12 : Math.random() * 26 + 18,
+          growthRate: Math.random() * 0.35 + 0.2,
+          alpha: isOverName ? Math.random() * 0.35 + 0.25 : Math.random() * 0.4 + 0.3,
+          decay: Math.random() * 0.01 + 0.008,
           isWhite: isOverName,
           isAccent: !isOverName && Math.random() < 0.35,
         })
@@ -91,8 +91,8 @@ export default function Cursor() {
 
       if (isName) {
         gsap.to(ringRef.current, {
-          scale: 2.2,
-          borderColor: '#ffffff',
+          scale: 1.45,
+          borderColor: 'rgba(255, 255, 255, 0.85)',
           duration: 0.25,
         })
       } else if (isHot) {
