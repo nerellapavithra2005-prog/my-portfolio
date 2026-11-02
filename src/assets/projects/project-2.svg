@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1a0a2e"/>
+      <stop offset="100%" stop-color="#08090c"/>
+    </radialGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur1"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bg2)"/>
+
+  <!-- Ambient glow blobs -->
+  <ellipse cx="200" cy="200" rx="220" ry="160" fill="url(#glow1)" filter="url(#blur1)"/>
+  <ellipse cx="620" cy="320" rx="180" ry="130" fill="url(#glow2)" filter="url(#blur1)"/>
+
+  <!-- Grid lines -->
+  <g stroke="rgba(168,85,247,0.08)" stroke-width="1">
+    <line x1="0" y1="62" x2="800" y2="62"/>
+    <line x1="0" y1="125" x2="800" y2="125"/>
+    <line x1="0" y1="187" x2="800" y2="187"/>
+    <line x1="0" y1="250" x2="800" y2="250"/>
+    <line x1="0" y1="312" x2="800" y2="312"/>
+    <line x1="0" y1="375" x2="800" y2="375"/>
+    <line x1="0" y1="437" x2="800" y2="437"/>
+    <line x1="100" y1="0" x2="100" y2="500"/>
+    <line x1="200" y1="0" x2="200" y2="500"/>
+    <line x1="300" y1="0" x2="300" y2="500"/>
+    <line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="500" y1="0" x2="500" y2="500"/>
+    <line x1="600" y1="0" x2="600" y2="500"/>
+    <line x1="700" y1="0" x2="700" y2="500"/>
+  </g>
+
+  <!-- Neural network nodes and edges -->
+  <!-- Layer 1 nodes -->
+  <g fill="none">
+    <!-- Edges layer1->layer2 -->
+    <line x1="120" y1="140" x2="280" y2="110" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+    <line x1="120" y1="140" x2="280" y2="200" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+    <line x1="120" y1="140" x2="280" y2="290" stroke="rgba(168,85,247,0.15)" stroke-width="1"/>
+    <line x1="120" y1="250" x2="280" y2="110" stroke="rgba(168,85,247,0.2)" stroke-width="1"/>
+    <line x1="120" y1="250" x2="280" y2="200" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+    <line x1="120" y1="250" x2="280" y2="290" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+    <line x1="120" y1="360" x2="280" y2="200" stroke="rgba(168,85,247,0.15)" stroke-width="1"/>
+    <line x1="120" y1="360" x2="280" y2="290" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+    <!-- Edges layer2->layer3 -->
+    <line x1="280" y1="110" x2="430" y2="155" stroke="rgba(6,182,212,0.3)" stroke-width="1"/>
+    <line x1="280" y1="110" x2="430" y2="245" stroke="rgba(6,182,212,0.15)" stroke-width="1"/>
+    <line x1="280" y1="200" x2="430" y2="155" stroke="rgba(6,182,212,0.3)" stroke-width="1"/>
+    <line x1="280" y1="200" x2="430" y2="245" stroke="rgba(6,182,212,0.3)" stroke-width="1"/>
+    <line x1="280" y1="200" x2="430" y2="335" stroke="rgba(6,182,212,0.15)" stroke-width="1"/>
+    <line x1="280" y1="290" x2="430" y2="155" stroke="rgba(6,182,212,0.15)" stroke-width="1"/>
+    <line x1="280" y1="290" x2="430" y2="245" stroke="rgba(6,182,212,0.3)" stroke-width="1"/>
+    <line x1="280" y1="290" x2="430" y2="335" stroke="rgba(6,182,212,0.3)" stroke-width="1"/>
+    <!-- Edges layer3->output -->
+    <line x1="430" y1="155" x2="570" y2="200" stroke="rgba(168,85,247,0.4)" stroke-width="1.5"/>
+    <line x1="430" y1="245" x2="570" y2="200" stroke="rgba(168,85,247,0.4)" stroke-width="1.5"/>
+    <line x1="430" y1="335" x2="570" y2="200" stroke="rgba(168,85,247,0.2)" stroke-width="1.5"/>
+    <line x1="430" y1="155" x2="570" y2="310" stroke="rgba(168,85,247,0.2)" stroke-width="1.5"/>
+    <line x1="430" y1="245" x2="570" y2="310" stroke="rgba(168,85,247,0.3)" stroke-width="1.5"/>
+    <line x1="430" y1="335" x2="570" y2="310" stroke="rgba(168,85,247,0.4)" stroke-width="1.5"/>
+  </g>
+  <!-- Layer 1 nodes -->
+  <circle cx="120" cy="140" r="10" fill="#1a0a2e" stroke="#a855f7" stroke-width="1.5"/>
+  <circle cx="120" cy="140" r="4" fill="#a855f7"/>
+  <circle cx="120" cy="250" r="10" fill="#1a0a2e" stroke="#a855f7" stroke-width="1.5"/>
+  <circle cx="120" cy="250" r="4" fill="#a855f7"/>
+  <circle cx="120" cy="360" r="10" fill="#1a0a2e" stroke="#a855f7" stroke-width="1.5"/>
+  <circle cx="120" cy="360" r="4" fill="#a855f7"/>
+  <!-- Layer 2 nodes -->
+  <circle cx="280" cy="110" r="10" fill="#1a0a2e" stroke="#a855f7" stroke-width="1.5"/>
+  <circle cx="280" cy="110" r="4" fill="#a855f7"/>
+  <circle cx="280" cy="200" r="10" fill="#1a0a2e" stroke="#a855f7" stroke-width="1.5"/>
+  <circle cx="280" cy="200" r="4" fill="#a855f7"/>
+  <circle cx="280" cy="290" r="10" fill="#1a0a2e" stroke="#a855f7" stroke-width="1.5"/>
+  <circle cx="280" cy="290" r="4" fill="#a855f7"/>
+  <!-- Layer 3 nodes -->
+  <circle cx="430" cy="155" r="10" fill="#0a1a2e" stroke="#06b6d4" stroke-width="1.5"/>
+  <circle cx="430" cy="155" r="4" fill="#06b6d4"/>
+  <circle cx="430" cy="245" r="10" fill="#0a1a2e" stroke="#06b6d4" stroke-width="1.5"/>
+  <circle cx="430" cy="245" r="4" fill="#06b6d4"/>
+  <circle cx="430" cy="335" r="10" fill="#0a1a2e" stroke="#06b6d4" stroke-width="1.5"/>
+  <circle cx="430" cy="335" r="4" fill="#06b6d4"/>
+  <!-- Output nodes -->
+  <circle cx="570" cy="200" r="14" fill="#1a0a2e" stroke="#a855f7" stroke-width="2"/>
+  <circle cx="570" cy="200" r="6" fill="#a855f7" opacity="0.9"/>
+  <circle cx="570" cy="310" r="14" fill="#1a0a2e" stroke="#ef4444" stroke-width="2"/>
+  <circle cx="570" cy="310" r="6" fill="#ef4444" opacity="0.9"/>
+
+  <!-- PHISHING block label -->
+  <rect x="595" y="297" rx="2" width="72" height="16" fill="rgba(239,68,68,0.15)" stroke="rgba(239,68,68,0.5)" stroke-width="1"/>
+  <text x="631" y="309" font-family="monospace" font-size="8" fill="#ef4444" text-anchor="middle" letter-spacing="1">PHISHING</text>
+  <!-- SAFE label -->
+  <rect x="595" y="187" rx="2" width="52" height="16" fill="rgba(34,197,94,0.15)" stroke="rgba(34,197,94,0.5)" stroke-width="1"/>
+  <text x="621" y="199" font-family="monospace" font-size="8" fill="#22c55e" text-anchor="middle" letter-spacing="1">SAFE</text>
+
+  <!-- Email scan HUD box right side -->
+  <rect x="660" y="100" width="120" height="90" rx="2" fill="rgba(10,10,18,0.7)" stroke="rgba(168,85,247,0.4)" stroke-width="1"/>
+  <text x="670" y="118" font-family="monospace" font-size="7" fill="#a855f7" letter-spacing="1">SCAN.LOG</text>
+  <line x1="660" y1="122" x2="780" y2="122" stroke="rgba(168,85,247,0.3)" stroke-width="0.5"/>
+  <text x="670" y="136" font-family="monospace" font-size="7" fill="rgba(232,230,223,0.6)">URL CHECK  ████</text>
+  <text x="670" y="150" font-family="monospace" font-size="7" fill="rgba(232,230,223,0.6)">HEADER    ████</text>
+  <text x="670" y="164" font-family="monospace" font-size="7" fill="#ef4444">THREAT   ██▓▒░</text>
+  <text x="670" y="178" font-family="monospace" font-size="7" fill="#a855f7">CONF: 97.4%</text>
+
+  <!-- Accuracy badge -->
+  <rect x="660" y="210" width="120" height="50" rx="2" fill="rgba(10,10,18,0.7)" stroke="rgba(6,182,212,0.4)" stroke-width="1"/>
+  <text x="720" y="230" font-family="monospace" font-size="9" fill="#06b6d4" text-anchor="middle" letter-spacing="1">ACCURACY</text>
+  <text x="720" y="252" font-family="monospace" font-size="18" fill="#e8e6df" text-anchor="middle" font-weight="bold">98.7%</text>
+
+  <!-- Title -->
+  <text x="400" y="468" font-family="monospace" font-size="11" fill="rgba(168,85,247,0.8)" text-anchor="middle" letter-spacing="2">TRANSFORMER · HYBRID PHISHING DETECTION</text>
+</svg>

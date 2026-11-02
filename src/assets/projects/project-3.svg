@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <radialGradient id="bg3" cx="40%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#0d0a1a"/>
+      <stop offset="100%" stop-color="#08090c"/>
+    </radialGradient>
+    <radialGradient id="glow3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur3"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bg3)"/>
+
+  <!-- Glow -->
+  <ellipse cx="400" cy="250" rx="300" ry="200" fill="url(#glow3)" filter="url(#blur3)"/>
+
+  <!-- Grid -->
+  <g stroke="rgba(168,85,247,0.06)" stroke-width="1">
+    <line x1="0" y1="62" x2="800" y2="62"/><line x1="0" y1="125" x2="800" y2="125"/>
+    <line x1="0" y1="187" x2="800" y2="187"/><line x1="0" y1="250" x2="800" y2="250"/>
+    <line x1="0" y1="312" x2="800" y2="312"/><line x1="0" y1="375" x2="800" y2="375"/>
+    <line x1="100" y1="0" x2="100" y2="500"/><line x1="200" y1="0" x2="200" y2="500"/>
+    <line x1="300" y1="0" x2="300" y2="500"/><line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="500" y1="0" x2="500" y2="500"/><line x1="600" y1="0" x2="600" y2="500"/>
+    <line x1="700" y1="0" x2="700" y2="500"/>
+  </g>
+
+  <!-- KPI Cards Row -->
+  <!-- KPI 1 -->
+  <rect x="30" y="28" width="160" height="70" rx="2" fill="rgba(15,17,22,0.85)" stroke="rgba(168,85,247,0.35)" stroke-width="1"/>
+  <text x="42" y="50" font-family="monospace" font-size="8" fill="rgba(138,143,152,0.9)" letter-spacing="1.5">REVENUE</text>
+  <text x="42" y="78" font-family="monospace" font-size="22" fill="#e8e6df" font-weight="bold">$4.2M</text>
+  <text x="152" y="78" font-family="monospace" font-size="9" fill="#22c55e">+18%</text>
+
+  <!-- KPI 2 -->
+  <rect x="205" y="28" width="160" height="70" rx="2" fill="rgba(15,17,22,0.85)" stroke="rgba(168,85,247,0.35)" stroke-width="1"/>
+  <text x="217" y="50" font-family="monospace" font-size="8" fill="rgba(138,143,152,0.9)" letter-spacing="1.5">USERS</text>
+  <text x="217" y="78" font-family="monospace" font-size="22" fill="#e8e6df" font-weight="bold">128K</text>
+  <text x="327" y="78" font-family="monospace" font-size="9" fill="#a855f7">+32%</text>
+
+  <!-- KPI 3 -->
+  <rect x="380" y="28" width="160" height="70" rx="2" fill="rgba(15,17,22,0.85)" stroke="rgba(168,85,247,0.35)" stroke-width="1"/>
+  <text x="392" y="50" font-family="monospace" font-size="8" fill="rgba(138,143,152,0.9)" letter-spacing="1.5">ACCURACY</text>
+  <text x="392" y="78" font-family="monospace" font-size="22" fill="#e8e6df" font-weight="bold">96.4%</text>
+
+  <!-- KPI 4 -->
+  <rect x="555" y="28" width="215" height="70" rx="2" fill="rgba(15,17,22,0.85)" stroke="rgba(6,182,212,0.35)" stroke-width="1"/>
+  <text x="567" y="50" font-family="monospace" font-size="8" fill="rgba(138,143,152,0.9)" letter-spacing="1.5">CHURN RATE</text>
+  <text x="567" y="78" font-family="monospace" font-size="22" fill="#e8e6df" font-weight="bold">2.1%</text>
+  <text x="695" y="78" font-family="monospace" font-size="9" fill="#ef4444">-0.4%</text>
+
+  <!-- Main Bar Chart -->
+  <rect x="30" y="118" width="440" height="260" rx="2" fill="rgba(15,17,22,0.75)" stroke="rgba(168,85,247,0.25)" stroke-width="1"/>
+  <text x="42" y="140" font-family="monospace" font-size="8" fill="#a855f7" letter-spacing="1.5">MONTHLY REVENUE TREND</text>
+  <line x1="30" y1="145" x2="470" y2="145" stroke="rgba(168,85,247,0.2)" stroke-width="0.5"/>
+
+  <!-- Y-axis reference lines -->
+  <line x1="60" y1="155" x2="460" y2="155" stroke="rgba(232,230,223,0.05)" stroke-width="0.5"/>
+  <line x1="60" y1="195" x2="460" y2="195" stroke="rgba(232,230,223,0.05)" stroke-width="0.5"/>
+  <line x1="60" y1="235" x2="460" y2="235" stroke="rgba(232,230,223,0.05)" stroke-width="0.5"/>
+  <line x1="60" y1="275" x2="460" y2="275" stroke="rgba(232,230,223,0.05)" stroke-width="0.5"/>
+  <line x1="60" y1="355" x2="460" y2="355" stroke="rgba(232,230,223,0.08)" stroke-width="0.5"/>
+
+  <!-- Bars -->
+  <g>
+    <rect x="72"  y="275" width="28" height="80" fill="rgba(168,85,247,0.3)" stroke="rgba(168,85,247,0.6)" stroke-width="1"/>
+    <rect x="107" y="255" width="28" height="100" fill="rgba(168,85,247,0.4)" stroke="rgba(168,85,247,0.7)" stroke-width="1"/>
+    <rect x="142" y="235" width="28" height="120" fill="rgba(168,85,247,0.5)" stroke="rgba(168,85,247,0.8)" stroke-width="1"/>
+    <rect x="177" y="210" width="28" height="145" fill="rgba(168,85,247,0.55)" stroke="rgba(168,85,247,0.85)" stroke-width="1"/>
+    <rect x="212" y="230" width="28" height="125" fill="rgba(168,85,247,0.45)" stroke="rgba(168,85,247,0.75)" stroke-width="1"/>
+    <rect x="247" y="200" width="28" height="155" fill="rgba(168,85,247,0.6)" stroke="rgba(168,85,247,0.9)" stroke-width="1"/>
+    <rect x="282" y="175" width="28" height="180" fill="rgba(168,85,247,0.65)" stroke="#a855f7" stroke-width="1"/>
+    <rect x="317" y="185" width="28" height="170" fill="rgba(168,85,247,0.6)" stroke="rgba(168,85,247,0.9)" stroke-width="1"/>
+    <rect x="352" y="160" width="28" height="195" fill="rgba(168,85,247,0.7)" stroke="#a855f7" stroke-width="1.5"/>
+    <rect x="387" y="165" width="28" height="190" fill="rgba(168,85,247,0.7)" stroke="#a855f7" stroke-width="1.5"/>
+    <rect x="422" y="155" width="28" height="200" fill="#a855f7" stroke="#c084fc" stroke-width="1.5"/>
+  </g>
+
+  <!-- Month labels -->
+  <g font-family="monospace" font-size="7" fill="rgba(138,143,152,0.7)" text-anchor="middle">
+    <text x="86"  y="370">FEB</text><text x="121" y="370">MAR</text>
+    <text x="156" y="370">APR</text><text x="191" y="370">MAY</text>
+    <text x="226" y="370">JUN</text><text x="261" y="370">JUL</text>
+    <text x="296" y="370">AUG</text><text x="331" y="370">SEP</text>
+    <text x="366" y="370">OCT</text><text x="401" y="370">NOV</text>
+    <text x="436" y="370">DEC</text>
+  </g>
+
+  <!-- Line chart on right -->
+  <rect x="485" y="118" width="285" height="160" rx="2" fill="rgba(15,17,22,0.75)" stroke="rgba(6,182,212,0.25)" stroke-width="1"/>
+  <text x="497" y="140" font-family="monospace" font-size="8" fill="#06b6d4" letter-spacing="1.5">USER GROWTH</text>
+  <line x1="485" y1="145" x2="770" y2="145" stroke="rgba(6,182,212,0.2)" stroke-width="0.5"/>
+  <!-- Line path -->
+  <polyline points="505,250 535,230 565,215 595,210 625,195 655,178 685,160 715,152 745,140 765,135"
+    fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="505,250 535,230 565,215 595,210 625,195 655,178 685,160 715,152 745,140 765,135"
+    fill="none" stroke="rgba(6,182,212,0.2)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Area fill -->
+  <polygon points="505,270 505,250 535,230 565,215 595,210 625,195 655,178 685,160 715,152 745,140 765,135 765,270"
+    fill="rgba(6,182,212,0.07)"/>
+  <!-- Data points -->
+  <g fill="#06b6d4">
+    <circle cx="535" cy="230" r="3"/><circle cx="595" cy="210" r="3"/>
+    <circle cx="655" cy="178" r="3"/><circle cx="715" cy="152" r="3"/>
+    <circle cx="765" cy="135" r="4" fill="#e8e6df" stroke="#06b6d4" stroke-width="1.5"/>
+  </g>
+
+  <!-- Pie/Donut chart bottom right -->
+  <rect x="485" y="292" width="285" height="86" rx="2" fill="rgba(15,17,22,0.75)" stroke="rgba(168,85,247,0.25)" stroke-width="1"/>
+  <text x="497" y="313" font-family="monospace" font-size="8" fill="#a855f7" letter-spacing="1.5">SEGMENT BREAKDOWN</text>
+  <line x1="485" y1="318" x2="770" y2="318" stroke="rgba(168,85,247,0.2)" stroke-width="0.5"/>
+  <!-- Horizontal bars -->
+  <rect x="540" y="332" width="180" height="8" rx="1" fill="rgba(232,230,223,0.08)"/>
+  <rect x="540" y="332" width="120" height="8" rx="1" fill="rgba(168,85,247,0.7)"/>
+  <text x="497" y="341" font-family="monospace" font-size="7" fill="rgba(232,230,223,0.7)">ENT</text>
+  <text x="726" y="341" font-family="monospace" font-size="7" fill="rgba(168,85,247,0.8)">67%</text>
+
+  <rect x="540" y="348" width="180" height="8" rx="1" fill="rgba(232,230,223,0.08)"/>
+  <rect x="540" y="348" width="80" height="8" rx="1" fill="rgba(6,182,212,0.7)"/>
+  <text x="497" y="357" font-family="monospace" font-size="7" fill="rgba(232,230,223,0.7)">SMB</text>
+  <text x="726" y="357" font-family="monospace" font-size="7" fill="rgba(6,182,212,0.8)">44%</text>
+
+  <rect x="540" y="364" width="180" height="8" rx="1" fill="rgba(232,230,223,0.08)"/>
+  <rect x="540" y="364" width="46" height="8" rx="1" fill="rgba(250,204,21,0.6)"/>
+  <text x="497" y="373" font-family="monospace" font-size="7" fill="rgba(232,230,223,0.7)">MKT</text>
+  <text x="726" y="373" font-family="monospace" font-size="7" fill="rgba(250,204,21,0.8)">26%</text>
+
+  <!-- Title -->
+  <text x="400" y="468" font-family="monospace" font-size="11" fill="rgba(168,85,247,0.8)" text-anchor="middle" letter-spacing="2">ENTERPRISE ANALYTICS · BUSINESS INTELLIGENCE DASHBOARD</text>
+</svg>

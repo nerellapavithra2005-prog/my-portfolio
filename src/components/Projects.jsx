@@ -7,7 +7,7 @@ import { projects } from '../data/portfolioData'
 gsap.registerPlugin(ScrollTrigger)
 
 // Dynamically import all project cover images
-const projectImages = import.meta.glob('../assets/projects/*.(png|jpg|jpeg|webp|svg)', {
+const projectImages = import.meta.glob('../assets/projects/*.{png,jpg,jpeg,webp,svg}', {
   eager: true,
   import: 'default',
 })
@@ -140,15 +140,15 @@ export default function Projects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="w-full overflow-hidden py-24 md:h-screen md:flex md:flex-col md:justify-center md:pt-20 md:pb-6 relative"
+      className="w-full py-24 md:h-screen md:flex md:flex-col md:justify-center md:pt-20 md:pb-6 relative"
     >
-      {/* Header Row */}
-      <div className="max-w-[1440px] w-full mx-auto px-5 md:px-10 mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4 shrink-0">
-        <div>
+      {/* Header Row — overflow visible so nothing clips */}
+      <div className="max-w-[1440px] w-full mx-auto px-5 md:px-10 mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4 shrink-0 overflow-visible">
+        <div className="overflow-visible">
           <ScrambleText
             text="02 / Selected work"
             as="div"
-            className="font-mono text-xs uppercase tracking-[0.3em] text-signal mb-2"
+            className="font-mono text-xs uppercase tracking-[0.3em] text-signal mb-3 whitespace-nowrap"
           />
           <h2 className="text-[clamp(2.4rem,6vw,5.5rem)] font-bold leading-none tracking-[-0.03em] text-bone">
             Projects
