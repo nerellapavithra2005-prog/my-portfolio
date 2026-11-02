@@ -66,18 +66,22 @@ body {
   border-right: 2px solid #ff5b1f;
 }
 
+/* Technical highlight block when hovering over the name */
 .name-glow {
   display: inline-block;
   cursor: pointer;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0.05em 0.35em;
+  margin: -0.05em -0.35em;
+  border-radius: 2px;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .name-glow:hover {
-  color: #ff5b1f;
-  text-shadow:
-    0 0 12px rgba(255, 91, 31, 0.95),
-    0 0 30px rgba(255, 91, 31, 0.8),
-    0 0 65px rgba(255, 91, 31, 0.55);
+  background-color: #ff5b1f;
+  color: #08090c;
+  box-shadow:
+    0 0 20px rgba(255, 91, 31, 0.8),
+    0 0 50px rgba(255, 91, 31, 0.45);
   transform: translateY(-2px);
 }
 
