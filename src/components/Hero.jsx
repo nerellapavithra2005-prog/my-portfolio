@@ -13,7 +13,9 @@ export default function Hero() {
             <ScrambleText text={`// HUD SYSTEM ONLINE · ${personalInfo.city}`} trigger="mount" />
           </div>
           <h1 className="text-[clamp(2.5rem,6vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-bone mb-6">
-            <ScrambleText text={personalInfo.name} as="span" trigger="mount" delay={150} />
+            <span data-cursor="hot" className="name-glow">
+              <ScrambleText text={personalInfo.name} as="span" trigger="mount" delay={150} />
+            </span>
           </h1>
           <p className="font-mono text-sm md:text-base uppercase tracking-[0.2em] text-signal mb-6">
             {personalInfo.role}

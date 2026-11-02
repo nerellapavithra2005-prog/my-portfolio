@@ -66,6 +66,21 @@ body {
   border-right: 2px solid #ff5b1f;
 }
 
+.name-glow {
+  display: inline-block;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.name-glow:hover {
+  color: #ff5b1f;
+  text-shadow:
+    0 0 12px rgba(255, 91, 31, 0.95),
+    0 0 30px rgba(255, 91, 31, 0.8),
+    0 0 65px rgba(255, 91, 31, 0.55);
+  transform: translateY(-2px);
+}
+
 @media (pointer: fine) {
   body.has-cursor,
   body.has-cursor a,

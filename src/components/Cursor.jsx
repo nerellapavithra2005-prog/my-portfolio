@@ -46,27 +46,27 @@ export default function Cursor() {
     let lastY = 0
 
     // Spawn smoke puff particles
-    const spawnSmoke = (x, y) => {
-      const count = 3
+    const spawnSmoke = (x, y, isOverName = false) => {
+      const count = isOverName ? 4 : 3
       for (let i = 0; i < count; i += 1) {
         const angle = Math.random() * Math.PI * 2
-        const speed = Math.random() * 0.7 + 0.3
+        const speed = Math.random() * 0.8 + 0.3
         particles.push({
           x: x + (Math.random() - 0.5) * 8,
           y: y + (Math.random() - 0.5) * 8,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.45, // subtle upward thermal drift
-          radius: Math.random() * 5 + 6,
-          maxRadius: Math.random() * 26 + 18,
+          vy: Math.sin(angle) * speed - 0.45,
+          radius: isOverName ? Math.random() * 6 + 7 : Math.random() * 5 + 6,
+          maxRadius: isOverName ? Math.random() * 32 + 22 : Math.random() * 26 + 18,
           growthRate: Math.random() * 0.45 + 0.3,
-          alpha: Math.random() * 0.4 + 0.3,
+          alpha: isOverName ? Math.random() * 0.5 + 0.4 : Math.random() * 0.4 + 0.3,
           decay: Math.random() * 0.009 + 0.007,
-          isAccent: Math.random() < 0.35, // 35% glowing signal-orange wisp, 65% misty bone smoke
+          isAccent: isOverName ? true : Math.random() < 0.35,
         })
       }
 
-      if (particles.length > 70) {
-        particles.splice(0, particles.length - 70)
+      if (particles.length > 80) {
+        particles.splice(0, particles.length - 80)
       }
     }
 
@@ -75,17 +75,26 @@ export default function Cursor() {
       xTo(e.clientX)
       yTo(e.clientY)
 
+      const isOverName = Boolean(e.target?.closest('.name-glow'))
       const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY)
-      if (dist > 5) {
-        spawnSmoke(e.clientX, e.clientY)
+      if (dist > 4) {
+        spawnSmoke(e.clientX, e.clientY, isOverName)
         lastX = e.clientX
         lastY = e.clientY
       }
     }
 
     const onPointerOver = (e) => {
+      const isName = Boolean(e.target.closest('.name-glow'))
       const isHot = Boolean(e.target.closest('a, button, input, textarea, [data-cursor="hot"]'))
-      if (isHot) {
+
+      if (isName) {
+        gsap.to(ringRef.current, {
+          scale: 2.2,
+          borderColor: '#ff5b1f',
+          duration: 0.25,
+        })
+      } else if (isHot) {
         gsap.to(ringRef.current, {
           scale: 1.8,
           borderColor: '#ff5b1f',
@@ -126,8 +135,8 @@ export default function Cursor() {
 
         const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius)
         if (p.isAccent) {
-          gradient.addColorStop(0, `rgba(255, 91, 31, ${p.alpha * 0.8})`)
-          gradient.addColorStop(0.5, `rgba(255, 91, 31, ${p.alpha * 0.25})`)
+          gradient.addColorStop(0, `rgba(255, 91, 31, ${p.alpha * 0.85})`)
+          gradient.addColorStop(0.5, `rgba(255, 91, 31, ${p.alpha * 0.3})`)
           gradient.addColorStop(1, 'rgba(255, 91, 31, 0)')
         } else {
           gradient.addColorStop(0, `rgba(232, 230, 223, ${p.alpha * 0.7})`)
