@@ -1,28 +1,48 @@
-import { lazy, Suspense } from 'react'
 import ScrambleText from './ScrambleText'
 import { personalInfo } from '../data/portfolioData'
 
-const HeroScene = lazy(() => import('./HeroScene'))
+const portraitModules = import.meta.glob('../assets/about/about-portrait.*', {
+  eager: true,
+  import: 'default',
+})
+const portraitSrc = Object.values(portraitModules)[0] || null
 
 export default function Hero() {
   return (
     <section id="home" className="relative min-h-screen w-full px-5 md:px-10 pt-28 pb-16 flex items-center">
       <div className="max-w-[1440px] mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        {/* Left Column: Heading, Avatar Thumbnail, Role & Bio */}
         <div className="z-10">
-          <div className="font-mono text-xs uppercase tracking-[0.3em] text-signal mb-4">
+          <div className="font-mono text-xs uppercase tracking-[0.3em] text-signal mb-5">
             <ScrambleText text={`// HUD SYSTEM ONLINE · ${personalInfo.city}`} trigger="mount" />
           </div>
-          <h1 className="text-[clamp(2.5rem,6vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-bone mb-6">
-            <span data-cursor="hot" className="name-glow">
-              <ScrambleText text={personalInfo.name} as="span" trigger="mount" delay={150} />
-            </span>
-          </h1>
+
+          {/* Name Row with Portrait Beside It */}
+          <div className="flex items-center gap-4 md:gap-6 mb-6 flex-wrap">
+            {portraitSrc && (
+              <div className="relative w-14 h-14 md:w-18 md:h-18 rounded-full overflow-hidden border-2 border-signal shadow-[0_0_20px_rgba(255,91,31,0.5)] shrink-0 bg-panel">
+                <img
+                  src={portraitSrc}
+                  alt={personalInfo.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+            <h1 className="text-[clamp(2.3rem,5.5vw,5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-bone">
+              <span data-cursor="hot" className="name-glow">
+                <ScrambleText text={personalInfo.name} as="span" trigger="mount" delay={150} />
+              </span>
+            </h1>
+          </div>
+
           <p className="font-mono text-sm md:text-base uppercase tracking-[0.2em] text-signal mb-6">
             {personalInfo.role}
           </p>
+
           <p className="text-base md:text-lg text-bone/70 max-w-lg mb-8 leading-relaxed">
-            Data Analyst specializing in turning complex datasets into executive dashboards and actionable business intelligence.
+            Data Analyst & Software Engineer specializing in turning complex datasets into executive dashboards, predictive architectures, and actionable business intelligence.
           </p>
+
           <div className="flex flex-wrap gap-4">
             <a
               href="#about"
@@ -39,16 +59,25 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative aspect-square max-w-[500px] w-full mx-auto lg:ml-auto h-[380px] md:h-[500px]">
-          <Suspense
-            fallback={
+        {/* Right Column: Replaced Spinning Shape with Hero Showcase Portrait */}
+        <div className="relative aspect-[4/5] max-w-[420px] w-full mx-auto lg:ml-auto">
+          <div className="hud-frame w-full h-full border border-bone/10 bg-panel overflow-hidden relative shadow-[0_0_40px_rgba(37,99,235,0.18)]">
+            {portraitSrc ? (
+              <img
+                src={portraitSrc}
+                alt={personalInfo.name}
+                className="w-full h-full object-cover contrast-115 transition-all duration-700 hover:scale-105"
+              />
+            ) : (
               <div className="w-full h-full hud-grid flex items-center justify-center font-mono text-xs text-dim">
-                LOADING 3D CORE...
+                PORTRAIT NOT LOADED
               </div>
-            }
-          >
-            <HeroScene />
-          </Suspense>
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute bottom-4 left-4 font-mono text-xs uppercase tracking-widest text-bone bg-ink/85 px-3 py-1 border border-bone/15 backdrop-blur-xs">
+              ID · {personalInfo.brandName}
+            </div>
+          </div>
         </div>
       </div>
     </section>
