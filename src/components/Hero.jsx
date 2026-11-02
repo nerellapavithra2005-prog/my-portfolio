@@ -48,23 +48,48 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column: Replaced Spinning Shape with Hero Showcase Portrait */}
-        <div className="relative aspect-[4/5] max-w-[420px] w-full mx-auto lg:ml-auto">
-          <div className="hud-frame w-full h-full border border-bone/10 bg-panel overflow-hidden relative shadow-[0_0_40px_rgba(168,85,247,0.22)]">
-            {portraitSrc ? (
-              <img
-                src={portraitSrc}
-                alt={personalInfo.name}
-                className="w-full h-full object-cover contrast-115 transition-all duration-700 hover:scale-105"
-              />
-            ) : (
-              <div className="w-full h-full hud-grid flex items-center justify-center font-mono text-xs text-dim">
-                PORTRAIT NOT LOADED
-              </div>
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-4 left-4 font-mono text-xs uppercase tracking-widest text-bone bg-ink/85 px-3 py-1 border border-bone/15 backdrop-blur-xs">
-              ID · {personalInfo.brandName}
+        {/* Right Column: Circular Portrait */}
+        <div className="flex items-center justify-center lg:justify-end">
+          <div className="relative w-[280px] h-[280px] md:w-[380px] md:h-[380px] shrink-0">
+
+            {/* Outer glow ring — animated pulse */}
+            <div
+              className="absolute inset-0 rounded-full pointer-events-none"
+              style={{
+                background: 'radial-gradient(circle, rgba(168,85,247,0.18) 60%, transparent 80%)',
+                animation: 'pulse-ring 3s ease-in-out infinite',
+              }}
+            />
+
+            {/* Violet border ring */}
+            <div
+              className="absolute inset-0 rounded-full border-2 border-signal/60 pointer-events-none"
+              style={{ boxShadow: '0 0 28px rgba(168,85,247,0.5), inset 0 0 20px rgba(168,85,247,0.08)' }}
+            />
+
+            {/* Thin inner ring for depth */}
+            <div className="absolute inset-[6px] rounded-full border border-bone/10 pointer-events-none" />
+
+            {/* Portrait image clipped to circle */}
+            <div className="absolute inset-[3px] rounded-full overflow-hidden bg-panel">
+              {portraitSrc ? (
+                <img
+                  src={portraitSrc}
+                  alt={personalInfo.name}
+                  className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center font-mono text-xs text-dim">
+                  NO IMAGE
+                </div>
+              )}
+            </div>
+
+            {/* HUD label bottom */}
+            <div
+              className="absolute -bottom-7 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.25em] text-signal whitespace-nowrap"
+            >
+              ◈ {personalInfo.brandName}
             </div>
           </div>
         </div>
