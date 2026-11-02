@@ -4,33 +4,83 @@ import gsap from 'gsap'
 export default function Cursor() {
   const dotRef = useRef(null)
   const ringRef = useRef(null)
+  const canvasRef = useRef(null)
 
   useEffect(() => {
     const isFinePointer = window.matchMedia('(pointer: fine)').matches
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    // Only enable custom cursor on fine-pointer devices without reduced motion
+    // Only enable on fine pointer devices without reduced motion
     if (!isFinePointer || prefersReducedMotion) {
       return
     }
 
     document.body.classList.add('has-cursor')
 
-    // Center elements on coordinates and make them visible
+    // 1. Center elements on coordinates and make visible
     gsap.set([dotRef.current, ringRef.current], {
       opacity: 1,
       xPercent: -50,
       yPercent: -50,
     })
 
-    // Create high-performance smooth follower for the outer ring
     const xTo = gsap.quickTo(ringRef.current, 'x', { duration: 0.35, ease: 'power3.out' })
     const yTo = gsap.quickTo(ringRef.current, 'y', { duration: 0.35, ease: 'power3.out' })
+
+    // 2. High-Performance Canvas Smoke Trail
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const ctx = canvas.getContext('2d')
+    let width = (canvas.width = window.innerWidth)
+    let height = (canvas.height = window.innerHeight)
+
+    const onResize = () => {
+      width = canvas.width = window.innerWidth
+      height = canvas.height = window.innerHeight
+    }
+    window.addEventListener('resize', onResize)
+
+    let particles = []
+    let lastX = 0
+    let lastY = 0
+
+    // Spawn smoke puff particles
+    const spawnSmoke = (x, y) => {
+      const count = 3
+      for (let i = 0; i < count; i += 1) {
+        const angle = Math.random() * Math.PI * 2
+        const speed = Math.random() * 0.7 + 0.3
+        particles.push({
+          x: x + (Math.random() - 0.5) * 8,
+          y: y + (Math.random() - 0.5) * 8,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.45, // subtle upward thermal drift
+          radius: Math.random() * 5 + 6,
+          maxRadius: Math.random() * 26 + 18,
+          growthRate: Math.random() * 0.45 + 0.3,
+          alpha: Math.random() * 0.4 + 0.3,
+          decay: Math.random() * 0.009 + 0.007,
+          isAccent: Math.random() < 0.35, // 35% glowing signal-orange wisp, 65% misty bone smoke
+        })
+      }
+
+      if (particles.length > 70) {
+        particles.splice(0, particles.length - 70)
+      }
+    }
 
     const onPointerMove = (e) => {
       gsap.set(dotRef.current, { x: e.clientX, y: e.clientY })
       xTo(e.clientX)
       yTo(e.clientY)
+
+      const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY)
+      if (dist > 5) {
+        spawnSmoke(e.clientX, e.clientY)
+        lastX = e.clientX
+        lastY = e.clientY
+      }
     }
 
     const onPointerOver = (e) => {
@@ -53,15 +103,63 @@ export default function Cursor() {
     window.addEventListener('pointermove', onPointerMove)
     document.addEventListener('pointerover', onPointerOver)
 
+    // Animation loop for billowing smoke
+    let animationId
+    const render = () => {
+      animationId = requestAnimationFrame(render)
+
+      if (particles.length === 0) return
+
+      ctx.clearRect(0, 0, width, height)
+
+      for (let i = particles.length - 1; i >= 0; i -= 1) {
+        const p = particles[i]
+        p.x += p.vx
+        p.y += p.vy
+        p.radius += p.growthRate
+        p.alpha -= p.decay
+
+        if (p.alpha <= 0 || p.radius >= p.maxRadius) {
+          particles.splice(i, 1)
+          continue
+        }
+
+        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius)
+        if (p.isAccent) {
+          gradient.addColorStop(0, `rgba(255, 91, 31, ${p.alpha * 0.8})`)
+          gradient.addColorStop(0.5, `rgba(255, 91, 31, ${p.alpha * 0.25})`)
+          gradient.addColorStop(1, 'rgba(255, 91, 31, 0)')
+        } else {
+          gradient.addColorStop(0, `rgba(232, 230, 223, ${p.alpha * 0.7})`)
+          gradient.addColorStop(0.5, `rgba(138, 143, 152, ${p.alpha * 0.25})`)
+          gradient.addColorStop(1, 'rgba(8, 9, 12, 0)')
+        }
+
+        ctx.fillStyle = gradient
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+
+    render()
+
     return () => {
+      cancelAnimationFrame(animationId)
       document.body.classList.remove('has-cursor')
       window.removeEventListener('pointermove', onPointerMove)
       document.removeEventListener('pointerover', onPointerOver)
+      window.removeEventListener('resize', onResize)
     }
   }, [])
 
   return (
     <>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none z-[997]"
+      />
       <div
         ref={dotRef}
         aria-hidden="true"
