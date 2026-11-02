@@ -201,20 +201,38 @@ export default function GalaxyBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none -z-10 overflow-hidden bg-ink select-none"
+      className="fixed inset-0 pointer-events-none overflow-hidden select-none"
+      style={{ zIndex: -1 }}
     >
-      {/* 1. Deep Space Cosmic Nebula Image Backdrop */}
+      {/* 1. Solid ink base so nothing bleeds through */}
+      <div className="absolute inset-0 bg-[#08090c]" />
+
+      {/* 2. Deep Space Cosmic Nebula Image — visible, no blend mode that blacks out */}
       <img
         src={galaxyBgSrc}
         alt=""
-        className="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-screen contrast-125 filter"
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ opacity: 0.55 }}
       />
 
-      {/* 2. Deep Violet Ambient Atmosphere Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#08090c]/40 via-transparent to-[#08090c]/70 pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,#08090c_85%)] pointer-events-none" />
+      {/* 3. Dark vignette overlay to keep text legible */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 40%, transparent 25%, rgba(8,9,12,0.55) 70%, rgba(8,9,12,0.85) 100%)',
+        }}
+      />
+      {/* Top + bottom fade to ink */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(8,9,12,0.55) 0%, transparent 18%, transparent 82%, rgba(8,9,12,0.75) 100%)',
+        }}
+      />
 
-      {/* 3. High-Performance Procedural Twinkling Starfield Canvas */}
+      {/* 4. Procedural Twinkling Starfield Canvas */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full pointer-events-none"

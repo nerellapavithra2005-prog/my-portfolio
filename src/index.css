@@ -11,6 +11,7 @@
 }
 
 html {
+  /* Base fallback color — GalaxyBackground sits above this */
   background: #08090c;
 }
 
@@ -25,7 +26,8 @@ html.lenis body {
 
 body {
   margin: 0;
-  background: #08090c;
+  /* transparent so the fixed GalaxyBackground shows through */
+  background: transparent;
   color: #e8e6df;
   font-family: var(--font-sans);
   overflow-x: hidden;
