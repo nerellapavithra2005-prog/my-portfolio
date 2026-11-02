@@ -61,7 +61,7 @@ export default function Cursor() {
           growthRate: Math.random() * 0.45 + 0.3,
           alpha: isOverName ? Math.random() * 0.55 + 0.45 : Math.random() * 0.4 + 0.3,
           decay: Math.random() * 0.009 + 0.007,
-          isBlue: isOverName,
+          isWhite: isOverName,
           isAccent: !isOverName && Math.random() < 0.35,
         })
       }
@@ -92,7 +92,7 @@ export default function Cursor() {
       if (isName) {
         gsap.to(ringRef.current, {
           scale: 2.2,
-          borderColor: '#2563eb',
+          borderColor: '#ffffff',
           duration: 0.25,
         })
       } else if (isHot) {
@@ -135,10 +135,10 @@ export default function Cursor() {
         }
 
         const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius)
-        if (p.isBlue) {
-          gradient.addColorStop(0, `rgba(37, 99, 235, ${p.alpha * 0.95})`)
-          gradient.addColorStop(0.5, `rgba(59, 130, 246, ${p.alpha * 0.4})`)
-          gradient.addColorStop(1, 'rgba(37, 99, 235, 0)')
+        if (p.isWhite) {
+          gradient.addColorStop(0, `rgba(255, 255, 255, ${p.alpha * 0.95})`)
+          gradient.addColorStop(0.5, `rgba(216, 180, 254, ${p.alpha * 0.4})`)
+          gradient.addColorStop(1, 'rgba(255, 255, 255, 0)')
         } else if (p.isAccent) {
           gradient.addColorStop(0, `rgba(168, 85, 247, ${p.alpha * 0.85})`)
           gradient.addColorStop(0.5, `rgba(168, 85, 247, ${p.alpha * 0.3})`)

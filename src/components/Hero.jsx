@@ -17,23 +17,12 @@ export default function Hero() {
             <ScrambleText text={`// HUD SYSTEM ONLINE · ${personalInfo.city}`} trigger="mount" />
           </div>
 
-          {/* Name Row with Portrait Beside It */}
-          <div className="flex items-center gap-4 md:gap-6 mb-6 flex-wrap">
-            {portraitSrc && (
-              <div className="relative w-14 h-14 md:w-18 md:h-18 rounded-full overflow-hidden border-2 border-signal shadow-[0_0_20px_rgba(168,85,247,0.5)] shrink-0 bg-panel">
-                <img
-                  src={portraitSrc}
-                  alt={personalInfo.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
-            <h1 className="text-[clamp(2.3rem,5.5vw,5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-bone">
-              <span data-cursor="hot" className="name-glow">
-                <ScrambleText text={personalInfo.name} as="span" trigger="mount" delay={150} />
-              </span>
-            </h1>
-          </div>
+          {/* Name Headline */}
+          <h1 className="text-[clamp(2.5rem,6vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-bone mb-6">
+            <span data-cursor="hot" className="name-glow">
+              <ScrambleText text={personalInfo.name} as="span" trigger="mount" delay={150} />
+            </span>
+          </h1>
 
           <p className="font-mono text-sm md:text-base uppercase tracking-[0.2em] text-signal mb-6">
             {personalInfo.role}
@@ -61,7 +50,7 @@ export default function Hero() {
 
         {/* Right Column: Replaced Spinning Shape with Hero Showcase Portrait */}
         <div className="relative aspect-[4/5] max-w-[420px] w-full mx-auto lg:ml-auto">
-          <div className="hud-frame w-full h-full border border-bone/10 bg-panel overflow-hidden relative shadow-[0_0_40px_rgba(37,99,235,0.18)]">
+          <div className="hud-frame w-full h-full border border-bone/10 bg-panel overflow-hidden relative shadow-[0_0_40px_rgba(168,85,247,0.22)]">
             {portraitSrc ? (
               <img
                 src={portraitSrc}
