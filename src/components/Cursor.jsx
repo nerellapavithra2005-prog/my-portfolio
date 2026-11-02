@@ -98,7 +98,7 @@ export default function Cursor() {
       } else if (isHot) {
         gsap.to(ringRef.current, {
           scale: 1.8,
-          borderColor: '#ff5b1f',
+          borderColor: '#a855f7',
           duration: 0.2,
         })
       } else {
@@ -140,9 +140,9 @@ export default function Cursor() {
           gradient.addColorStop(0.5, `rgba(59, 130, 246, ${p.alpha * 0.4})`)
           gradient.addColorStop(1, 'rgba(37, 99, 235, 0)')
         } else if (p.isAccent) {
-          gradient.addColorStop(0, `rgba(255, 91, 31, ${p.alpha * 0.85})`)
-          gradient.addColorStop(0.5, `rgba(255, 91, 31, ${p.alpha * 0.3})`)
-          gradient.addColorStop(1, 'rgba(255, 91, 31, 0)')
+          gradient.addColorStop(0, `rgba(168, 85, 247, ${p.alpha * 0.85})`)
+          gradient.addColorStop(0.5, `rgba(168, 85, 247, ${p.alpha * 0.3})`)
+          gradient.addColorStop(1, 'rgba(168, 85, 247, 0)')
         } else {
           gradient.addColorStop(0, `rgba(232, 230, 223, ${p.alpha * 0.7})`)
           gradient.addColorStop(0.5, `rgba(138, 143, 152, ${p.alpha * 0.25})`)

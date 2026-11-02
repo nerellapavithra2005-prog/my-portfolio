@@ -20,7 +20,7 @@ export default function Hero() {
           {/* Name Row with Portrait Beside It */}
           <div className="flex items-center gap-4 md:gap-6 mb-6 flex-wrap">
             {portraitSrc && (
-              <div className="relative w-14 h-14 md:w-18 md:h-18 rounded-full overflow-hidden border-2 border-signal shadow-[0_0_20px_rgba(255,91,31,0.5)] shrink-0 bg-panel">
+              <div className="relative w-14 h-14 md:w-18 md:h-18 rounded-full overflow-hidden border-2 border-signal shadow-[0_0_20px_rgba(168,85,247,0.5)] shrink-0 bg-panel">
                 <img
                   src={portraitSrc}
                   alt={personalInfo.name}

@@ -7,7 +7,7 @@
   --color-panel: #0f1116;
   --color-bone: #e8e6df;
   --color-dim: #8a8f98;
-  --color-signal: #ff5b1f;
+  --color-signal: #a855f7;
 }
 
 html {
@@ -55,15 +55,15 @@ body {
 .hud-frame::before {
   top: 0;
   left: 0;
-  border-top: 2px solid #ff5b1f;
-  border-left: 2px solid #ff5b1f;
+  border-top: 2px solid #a855f7;
+  border-left: 2px solid #a855f7;
 }
 
 .hud-frame::after {
   bottom: 0;
   right: 0;
-  border-bottom: 2px solid #ff5b1f;
-  border-right: 2px solid #ff5b1f;
+  border-bottom: 2px solid #a855f7;
+  border-right: 2px solid #a855f7;
 }
 
 /* Electric cyber blue background highlight with crisp white text */

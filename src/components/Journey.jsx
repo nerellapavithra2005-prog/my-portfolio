@@ -44,11 +44,11 @@ export default function Journey() {
           start: 'top 70%',
           end: 'bottom top',
           onEnter: () => {
-            node.classList.add('border-signal', 'bg-signal', 'shadow-[0_0_12px_#ff5b1f]')
+            node.classList.add('border-signal', 'bg-signal', 'shadow-[0_0_12px_#a855f7]')
             node.classList.remove('border-bone/30', 'bg-ink')
           },
           onLeaveBack: () => {
-            node.classList.remove('border-signal', 'bg-signal', 'shadow-[0_0_12px_#ff5b1f]')
+            node.classList.remove('border-signal', 'bg-signal', 'shadow-[0_0_12px_#a855f7]')
             node.classList.add('border-bone/30', 'bg-ink')
           },
         })
