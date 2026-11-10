@@ -1,6 +1,6 @@
 export const personalInfo = {
   name: 'Nerella Pavithra',
-  role: 'Data Analyst & Software Engineer',
+  role: 'Data Analyst',
   brandName: 'PAVITHRA.N',
   city: 'Hyderabad / Bangalore',
   email: 'nerellapavithra2005@gmail.com',

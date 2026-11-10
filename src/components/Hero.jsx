@@ -29,7 +29,7 @@ export default function Hero() {
           </p>
 
           <p className="text-base md:text-lg text-bone/70 max-w-lg mb-8 leading-relaxed">
-            Data Analyst & Software Engineer specializing in turning complex datasets into executive dashboards, predictive architectures, and actionable business intelligence.
+            Data Analyst specializing in turning complex datasets into executive dashboards, predictive architectures, and actionable business intelligence.
           </p>
 
           <div className="flex flex-wrap gap-4">
