@@ -76,16 +76,6 @@ export const projects = [
     liveUrl: 'https://github.com/nerellapavithra2005-prog',
     codeUrl: 'https://github.com/nerellapavithra2005-prog',
   },
-  {
-    id: 'project-3',
-    title: 'Enterprise Analytics & BI Dashboard',
-    year: '2025',
-    description:
-      'End-to-end data analytics and business intelligence solution created during TAP Academy placement training. Uses MySQL for structured extraction, Python for cleansing and aggregation, and Power BI & Excel for executive insight reports.',
-    tags: ['Python', 'MySQL', 'Power BI', 'Excel', 'Pandas', 'NumPy'],
-    liveUrl: 'https://github.com/nerellapavithra2005-prog',
-    codeUrl: 'https://github.com/nerellapavithra2005-prog',
-  },
 ]
 
 export const socialLinks = [
