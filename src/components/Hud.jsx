@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react'
 import { personalInfo, navLinks } from '../data/portfolioData'
 
 const STATUS_MESSAGES = [
-  'SYS: OPERATIONAL',
+  'ROLE: DATA ANALYST',
   'STATUS: OPEN TO ROLES',
-  'LOC: BANGALORE, IN',
-  'FOCUS: DATA ANALYTICS',
+  'LOC: HYDERABAD / BANGALORE',
+  'STACK: PYTHON · SQL · POWER BI',
 ]
 
 export default function Hud() {
@@ -38,7 +38,7 @@ export default function Hud() {
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 border-b border-bone/10 bg-ink/85 backdrop-blur-md">
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10 h-16 flex items-center justify-between">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-10 h-16 flex items-center justify-between">
         {/* Left: Brand Identity & Telemetry Status */}
         <div className="flex items-center gap-4">
           <a
@@ -51,7 +51,7 @@ export default function Hud() {
 
           <div
             aria-live="polite"
-            className="hidden sm:flex items-center gap-2 pl-4 border-l border-bone/15 font-mono text-[10px] uppercase tracking-wider text-dim"
+            className="hidden xl:flex items-center gap-2 pl-4 border-l border-bone/15 font-mono text-[10px] uppercase tracking-wider text-dim whitespace-nowrap"
           >
             <span className="text-signal">&gt;</span>
             <span>{STATUS_MESSAGES[statusIndex]}</span>
@@ -61,13 +61,13 @@ export default function Hud() {
         {/* Center: Desktop Navigation Links */}
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-6 lg:gap-8"
+          className="hidden md:flex items-center gap-4 lg:gap-6"
         >
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="font-mono text-xs uppercase tracking-[0.2em] text-bone/70 hover:text-signal transition-colors"
+              className="font-mono text-xs uppercase tracking-[0.18em] text-bone/70 hover:text-signal transition-colors whitespace-nowrap"
             >
               {link.label}
             </a>

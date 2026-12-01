@@ -10,10 +10,10 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="w-full overflow-hidden border-t border-bone/10 px-5 md:px-10 pt-16 pb-8 bg-ink">
-      <div className="max-w-[1440px] mx-auto">
+    <footer className="w-full overflow-hidden border-t border-bone/10 px-5 md:px-10 pt-10 pb-6 bg-ink">
+      <div className="max-w-[1200px] mx-auto">
         {/* Three Columns on Desktop / Stacked on Mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Column 1: Navigation */}
           <div>
             <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-signal block mb-4">

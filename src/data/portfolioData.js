@@ -5,6 +5,9 @@ export const personalInfo = {
   city: 'Hyderabad / Bangalore',
   email: 'nerellapavithra2005@gmail.com',
   phone: '+91 79817 85245',
+  summary:
+    'Entry-level Data Analyst and Computer Engineering student combining Python, MySQL, Power BI, and Excel analytics with practical software and deep learning systems.',
+  highlights: ['Python & MySQL', 'Power BI & Excel', 'Deep Learning & FastAPI', 'B.E. CGPA 8.26'],
 }
 
 export const academy = {
@@ -17,22 +20,23 @@ export const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Journey', href: '#journey' },
+  { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ]
 
 export const footerContent = {
-  tagline: 'Signal HUD Edition · All Rights Reserved',
+  tagline: 'Data Analytics & Engineering Portfolio · All Rights Reserved',
 }
 
 export const aboutContent = {
   label: '01 / About',
-  heading: 'Transforming complex data and algorithms into secure, intelligent solutions.',
+  heading: 'Turning raw data and engineering fundamentals into clear insights and intelligent systems.',
   paragraph:
-    'I am a Computer Engineering student (B.E. CGPA: 8.26) and aspiring Data Analyst undergoing placement training at TAP Academy. My hands-on experience covers data extraction with MySQL, exploratory analysis with Python, Pandas, and NumPy, and interactive dashboarding in Power BI and Excel, alongside deep learning systems for threat detection.',
+    'I am a Computer Engineering student (B.E. CGPA: 8.26) and aspiring Data Analyst undergoing placement training at TAP Academy. My work brings together MySQL data extraction, exploratory analysis with Python, Pandas, and NumPy, and Power BI & Excel reporting—alongside software and deep learning builds in browser privacy and phishing detection.',
   stats: [
     { value: 8, suffix: '.26', label: 'B.E. CGPA' },
-    { value: 98, suffix: '%', label: 'Query & Model Accuracy' },
-    { value: 10, suffix: '+', label: 'Dashboards & Projects' },
+    { value: 2, suffix: '', label: 'Featured Projects' },
+    { value: 4, suffix: '', label: 'Core Skill Domains' },
   ],
 }
 
@@ -58,23 +62,25 @@ export const skillGroups = [
 export const projects = [
   {
     id: 'project-1',
+    shortLabel: 'AgeLock · Privacy Browser',
     title: 'AgeLock: Privacy-Preserving Browser',
     year: '2025',
     description:
       'A privacy-first desktop browser developed using Electron, HTML5, CSS3, and JavaScript featuring on-device age-based content filtering for children, teens, and adults. Incorporates Regex-based keyword filtering, URL classification, DOM analysis, SafeSearch integration, and local PIN-based access control.',
     tags: ['Electron', 'JavaScript', 'HTML5/CSS3', 'SafeSearch', 'DOM Analysis', 'Regex'],
-    liveUrl: 'https://github.com/nerellapavithra2005-prog',
-    codeUrl: 'https://github.com/nerellapavithra2005-prog',
+    liveUrl: '',
+    codeUrl: '',
   },
   {
     id: 'project-2',
-    title: 'Transformer Hybrid Phishing Detection',
+    shortLabel: 'Phishing URL · Data Analytics',
+    title: 'Phishing URL Data Analytics & Detection',
     year: '2025',
     description:
-      'A phishing URL detection system built with MiniLM, BiLSTM, and Transformer-based deep learning architectures. Integrated with FastAPI and optimized inference via ONNX for real-time URL threat classification and low-latency prediction.',
-    tags: ['Python', 'Transformers', 'MiniLM', 'BiLSTM', 'FastAPI', 'ONNX'],
-    liveUrl: 'https://github.com/nerellapavithra2005-prog',
-    codeUrl: 'https://github.com/nerellapavithra2005-prog',
+      'A URL threat analytics and phishing classification project built in Python. Focused on URL dataset cleaning, lexical feature extraction, and exploratory pattern analysis paired with a hybrid MiniLM and BiLSTM model served via FastAPI and ONNX (~70% classification accuracy).',
+    tags: ['Python', 'Data Cleaning', 'EDA', 'Feature Analysis', 'MiniLM / BiLSTM', 'FastAPI', 'ONNX'],
+    liveUrl: '',
+    codeUrl: '',
   },
 ]
 
@@ -85,9 +91,9 @@ export const socialLinks = [
 ]
 
 export const contactContent = {
-  label: '04 / Contact',
-  heading: 'Let’s build something impactful together.',
-  note: 'Available for entry-level Data Analyst and Software Engineering opportunities. Reach out via email, phone, or the terminal form below.',
+  label: '05 / Contact',
+  heading: 'Let’s turn data and engineering into real impact.',
+  note: 'Open to entry-level Data Analyst and Software Engineering roles in Hyderabad or Bangalore. Reach out via email, phone, or the form below.',
 }
 
 export const emailjsConfig = {
@@ -128,5 +134,15 @@ export const journeySteps = [
     location: 'Karimnagar, Telangana',
     description:
       'Secondary school education with high academic distinction across mathematics, physical sciences, and computer foundations.',
+  },
+]
+
+export const certifications = [
+  {
+    title: 'Certificate of Participation – Data Analytics: Turning Raw Data into Real Decisions',
+    issuer: 'Innomatics Research Labs',
+    date: '15 November 2025',
+    description:
+      'Participated in a webinar focused on data analytics and turning raw data into real-world decisions.',
   },
 ]

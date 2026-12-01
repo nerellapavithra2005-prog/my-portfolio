@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ScrambleText from './ScrambleText'
+import SpotlightOverlay from './SpotlightOverlay'
+import { updateSpotlight } from '../utils/spotlight'
 import { projects } from '../data/portfolioData'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -19,80 +21,123 @@ function getCoverImage(id) {
   return match ? match[1] : null
 }
 
-function ProjectCard({ project, index }) {
+function ProjectRow({ project, index }) {
   const coverSrc = getCoverImage(project.id)
   const badgeNumber = String(index + 1).padStart(2, '0')
+  const isReversed = index % 2 === 1
 
   return (
     <article
+      data-project="row"
       data-cursor="hot"
-      className="group relative flex flex-col border border-bone/10 bg-panel/60 w-full md:w-[min(560px,42vw)] shrink-0 transition-colors duration-300"
+      className="group py-7 md:py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center"
     >
-      {/* Cover Media Area */}
-      <div className="aspect-[16/10] md:aspect-[16/8] border-b border-bone/10 bg-ink overflow-hidden relative">
-        {coverSrc ? (
-          <img
-            src={coverSrc}
-            alt={project.title}
-            className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-104 transition-all duration-700 ease-out"
+      {/* Circular Glowing Media Preview with Live Cursor Highlight */}
+      <div className={`lg:col-span-5 flex flex-col items-center ${isReversed ? 'lg:order-2' : ''}`}>
+        <div
+          data-cursor="hot"
+          onMouseMove={updateSpotlight}
+          className="group/img relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 shrink-0"
+        >
+          {/* Outer violet glow */}
+          <div
+            className="absolute inset-0 rounded-full pointer-events-none opacity-75 group-hover/img:opacity-100 group-hover/img:scale-105 transition-all duration-500"
+            style={{
+              background: 'radial-gradient(circle, rgba(168,85,247,0.24) 55%, transparent 78%)',
+            }}
           />
-        ) : (
-          <div className="w-full h-full hud-grid flex items-center justify-center font-mono text-sm tracking-widest text-dim uppercase">
-            {project.id}
-          </div>
-        )}
 
-        {/* Number / Year Badge */}
-        <div className="absolute top-3 left-3 bg-ink/80 backdrop-blur-xs px-2.5 py-1 border border-bone/10 font-mono text-[10px] uppercase tracking-[0.25em] text-signal">
-          {badgeNumber} / {project.year}
+          {/* Violet border ring */}
+          <div
+            className="absolute inset-0 rounded-full border-2 border-signal/60 pointer-events-none transition-all duration-300 group-hover/img:border-signal group-hover/img:shadow-[0_0_38px_rgba(168,85,247,0.65)]"
+            style={{ boxShadow: '0 0 26px rgba(168,85,247,0.38), inset 0 0 18px rgba(168,85,247,0.08)' }}
+          />
+
+          {/* Thin inner ring */}
+          <div className="absolute inset-[6px] rounded-full border border-bone/10 group-hover/img:border-signal/40 pointer-events-none z-20 transition-colors duration-300" />
+
+          {/* Circular image frame with cursor-following highlight (never obscures image) */}
+          <div className="absolute inset-[3px] rounded-full overflow-hidden bg-ink">
+            {coverSrc ? (
+                <img
+                  src={coverSrc}
+                  alt={project.title}
+                  className="w-full h-full object-cover object-center opacity-100 group-hover/img:scale-105 group-hover/img:brightness-115 transition-all duration-500 ease-out"
+                />
+            ) : (
+              <div className="w-full h-full hud-grid flex items-center justify-center font-mono text-sm tracking-widest text-dim uppercase">
+                {project.id}
+              </div>
+            )}
+            <SpotlightOverlay variant="circle" />
+          </div>
+        </div>
+
+        {/* Consistent Label Beneath Each Project Visual */}
+        <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-signal text-center group-hover:text-bone transition-colors duration-300">
+          ◈ {project.shortLabel || project.title}
         </div>
       </div>
 
-      {/* Card Content Body */}
-      <div className="p-6 md:p-8 flex flex-col flex-1">
-        <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-bone mb-3">
+      {/* Open Editorial Details Column */}
+      <div className={`lg:col-span-7 flex flex-col ${isReversed ? 'lg:order-1' : ''}`}>
+        <div className="font-mono text-xs uppercase tracking-[0.25em] text-signal mb-3">
+          Project {badgeNumber} · {project.year}
+        </div>
+
+        <h3 className="text-2xl md:text-4xl font-bold tracking-tight text-bone group-hover:text-signal transition-colors duration-300 mb-4">
           {project.title}
         </h3>
 
-        <p className="text-sm md:text-base text-bone/70 leading-relaxed mb-6 flex-1">
+        <p className="text-sm md:text-base text-bone/75 group-hover:text-bone/95 transition-colors duration-300 leading-relaxed mb-6 max-w-2xl">
           {project.description}
         </p>
 
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          {project.tags.map((tag) => (
+        {/* Inline Tech Stack */}
+        <div
+          className={`flex flex-wrap items-baseline gap-x-3 gap-y-1.5 ${
+            project.liveUrl || project.codeUrl ? 'mb-6' : ''
+          }`}
+        >
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-signal/80">
+            Stack:
+          </span>
+          {project.tags.map((tag, idx) => (
             <span
               key={tag}
-              className="font-mono text-[11px] uppercase tracking-[0.15em] text-dim"
+              className="font-mono text-xs text-bone/75 hover:text-signal transition-colors duration-200"
             >
-              #{tag}
+              {tag}
+              {idx < project.tags.length - 1 ? ' ·' : ''}
             </span>
           ))}
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-3 mt-auto pt-2">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-signal text-ink hover:bg-bone font-mono text-[11px] font-semibold uppercase tracking-[0.2em] px-4 py-2.5 transition-colors"
-            >
-              Live ↗
-            </a>
-          )}
-          {project.codeUrl && (
-            <a
-              href={project.codeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-bone/30 text-bone hover:border-signal hover:text-signal font-mono text-[11px] font-semibold uppercase tracking-[0.2em] px-4 py-2.5 transition-colors"
-            >
-              Code ↗
-            </a>
-          )}
-        </div>
+        {/* Action Links (rendered only when a URL is configured) */}
+        {(project.liveUrl || project.codeUrl) && (
+          <div className="flex items-center gap-5 pt-1">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-signal text-ink hover:bg-bone font-mono text-[11px] font-semibold uppercase tracking-[0.2em] px-4 py-2.5 transition-colors"
+              >
+                Live ↗
+              </a>
+            )}
+            {project.codeUrl && (
+              <a
+                href={project.codeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-bone border-b border-bone/30 hover:border-signal hover:text-signal py-1 transition-colors"
+              >
+                Code ↗
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </article>
   )
@@ -100,82 +145,65 @@ function ProjectCard({ project, index }) {
 
 export default function Projects() {
   const sectionRef = useRef(null)
-  const trackRef = useRef(null)
-  const progressRef = useRef(null)
 
   useEffect(() => {
-    const mm = gsap.matchMedia()
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-      const track = trackRef.current
-      const section = sectionRef.current
-      const progressLine = progressRef.current
-      if (!track || !section) return
+    const ctx = gsap.context(() => {
+      if (prefersReducedMotion) return
 
-      const getDistance = () => track.scrollWidth - window.innerWidth + 80
-
-      gsap.to(track, {
-        x: () => -getDistance(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: () => `+=${getDistance()}`,
-          scrub: 1,
-          pin: true,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (progressLine) {
-              gsap.set(progressLine, { scaleX: self.progress })
-            }
+      // Reveal each project row once as it enters the viewport
+      gsap.utils.toArray('[data-project="row"]').forEach((row) => {
+        gsap.fromTo(
+          row,
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: row,
+              start: 'top 85%',
+              once: true,
+            },
           },
-        },
+        )
       })
-    })
+    }, sectionRef)
 
-    return () => mm.revert()
+    return () => ctx.revert()
   }, [])
 
   return (
     <section
       id="projects"
       ref={sectionRef}
-      className="w-full py-24 md:h-screen md:flex md:flex-col md:justify-center md:pt-20 md:pb-6 relative"
+      className="w-full border-t border-bone/10 px-5 md:px-10 py-8 md:py-10 relative"
     >
-      {/* Header Row — overflow visible so nothing clips */}
-      <div className="max-w-[1440px] w-full mx-auto px-5 md:px-10 mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4 shrink-0 overflow-visible">
-        <div className="overflow-visible">
-          <ScrambleText
-            text="02 / Selected work"
-            as="div"
-            className="font-mono text-xs uppercase tracking-[0.3em] text-signal mb-3 whitespace-nowrap"
-          />
-          <h2 className="text-[clamp(2.4rem,6vw,5.5rem)] font-bold leading-none tracking-[-0.03em] text-bone">
-            Projects
-          </h2>
+      <div className="max-w-[1200px] mx-auto">
+        {/* Header Row */}
+        <div className="mb-6 md:mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <ScrambleText
+              text="02 / Selected work"
+              as="div"
+              className="font-mono text-xs uppercase tracking-[0.3em] text-signal mb-3 whitespace-nowrap"
+            />
+            <h2 className="text-[clamp(2.2rem,4.5vw,4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-bone">
+              Projects
+            </h2>
+          </div>
+          <div className="font-mono text-xs text-dim uppercase tracking-wider pb-1">
+            {String(projects.length).padStart(2, '0')} featured builds
+          </div>
         </div>
-        <div className="hidden md:block font-mono text-xs text-dim uppercase tracking-wider pb-2">
-          {projects.length} projects · scroll →
-        </div>
-      </div>
 
-      {/* The Track: Vertical Stack on Mobile, Single Horizontal Row on Desktop */}
-      <div
-        ref={trackRef}
-        className="flex flex-col gap-6 md:flex-row md:w-max md:gap-8 px-5 md:px-10"
-      >
-        {projects.map((project, idx) => (
-          <ProjectCard key={project.id} project={project} index={idx} />
-        ))}
-      </div>
-
-      {/* Horizontal Scroll Progress Line (Desktop) */}
-      <div className="max-w-[1440px] w-full mx-auto px-5 md:px-10 mt-6 md:mt-8 hidden md:block shrink-0">
-        <div className="w-full h-[2px] bg-bone/10 relative overflow-hidden">
-          <div
-            ref={progressRef}
-            className="h-full bg-signal w-full origin-left transform scale-x-0"
-          />
+        {/* Open Alternating Showcase Rows */}
+        <div className="divide-y divide-bone/10 border-y border-bone/10">
+          {projects.map((project, idx) => (
+            <ProjectRow key={project.id} project={project} index={idx} />
+          ))}
         </div>
       </div>
     </section>

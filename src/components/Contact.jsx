@@ -69,8 +69,8 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="w-full hud-grid px-5 md:px-10 py-28 md:py-40">
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
+    <section id="contact" className="w-full border-t border-bone/10 hud-grid px-5 md:px-10 py-8 md:py-10">
+      <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
         {/* LEFT: Contact Information & Direct Links */}
         <div>
           <div className="mb-4">
@@ -81,7 +81,7 @@ export default function Contact() {
             />
           </div>
 
-          <h2 className="text-[clamp(2.6rem,7vw,6rem)] font-bold leading-[0.95] tracking-[-0.04em] text-bone mb-6">
+          <h2 className="text-[clamp(2.2rem,4.5vw,4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-bone mb-6">
             {contactContent.heading}
           </h2>
 
@@ -119,8 +119,8 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* RIGHT: Terminal HUD Form Box */}
-        <div className="hud-frame border border-bone/10 bg-ink/70 backdrop-blur p-6 md:p-10">
+        {/* RIGHT: Open Terminal HUD Form */}
+        <div className="border-t border-signal/50 pt-6 lg:pt-8">
           <div className="font-mono text-xs text-dim mb-8 flex items-center gap-2">
             <span className="text-signal">$</span>
             <span>new message --to {firstName}</span>
