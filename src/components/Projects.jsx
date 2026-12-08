@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ScrambleText from './ScrambleText'
@@ -14,15 +14,30 @@ const projectImages = import.meta.glob('../assets/projects/*.{png,jpg,jpeg,webp,
   import: 'default',
 })
 
-function getCoverImage(id) {
-  const match = Object.entries(projectImages).find(([path]) =>
-    new RegExp(`/${id}\\.(png|jpg|jpeg|webp|svg)$`, 'i').test(path),
-  )
-  return match ? match[1] : null
+function getProjectSlides(id) {
+  const basePattern = new RegExp(`/${id}\\.(png|jpg|jpeg|webp|svg)$`, 'i')
+  const extraPattern = new RegExp(`/${id}-(\\d+)\\.(png|jpg|jpeg|webp|svg)$`, 'i')
+
+  const baseMatch = Object.entries(projectImages).find(([path]) => basePattern.test(path))
+  const extraMatches = Object.entries(projectImages)
+    .map(([path, src]) => {
+      const m = path.match(extraPattern)
+      return m ? { order: Number(m[1]), src } : null
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.order - b.order)
+    .map((item) => item.src)
+
+  const slides = []
+  if (baseMatch) slides.push(baseMatch[1])
+  slides.push(...extraMatches)
+  return slides
 }
 
 function ProjectRow({ project, index }) {
-  const coverSrc = getCoverImage(project.id)
+  const slides = getProjectSlides(project.id)
+  const [activeSlide, setActiveSlide] = useState(0)
+  const coverSrc = slides[activeSlide] || slides[0] || null
   const badgeNumber = String(index + 1).padStart(2, '0')
   const isReversed = index % 2 === 1
 
@@ -57,13 +72,19 @@ function ProjectRow({ project, index }) {
           <div className="absolute inset-[6px] rounded-full border border-bone/10 group-hover/img:border-signal/40 pointer-events-none z-20 transition-colors duration-300" />
 
           {/* Circular image frame with cursor-following highlight (never obscures image) */}
-          <div className="absolute inset-[3px] rounded-full overflow-hidden bg-ink">
+          <div
+            className={`absolute inset-[3px] rounded-full overflow-hidden ${
+              project.lightCanvas ? 'bg-[#f5f6f7]' : 'bg-ink'
+            }`}
+          >
             {coverSrc ? (
-                <img
-                  src={coverSrc}
-                  alt={project.title}
-                  className="w-full h-full object-cover object-center opacity-100 group-hover/img:scale-105 group-hover/img:brightness-115 transition-all duration-500 ease-out"
-                />
+              <img
+                src={coverSrc}
+                alt={project.title}
+                className={`w-full h-full object-center opacity-100 group-hover/img:scale-105 group-hover/img:brightness-115 transition-all duration-500 ease-out ${
+                  project.lightCanvas ? 'object-contain p-3' : 'object-cover'
+                }`}
+              />
             ) : (
               <div className="w-full h-full hud-grid flex items-center justify-center font-mono text-sm tracking-widest text-dim uppercase">
                 {project.id}
@@ -77,6 +98,30 @@ function ProjectRow({ project, index }) {
         <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-signal text-center group-hover:text-bone transition-colors duration-300">
           ◈ {project.shortLabel || project.title}
         </div>
+
+        {/* Multi-page Switcher for Dashboards */}
+        {slides.length > 1 && (
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            {slides.map((_, slideIdx) => {
+              const label = project.slideLabels?.[slideIdx] || `Page ${slideIdx + 1}`
+              const isActive = slideIdx === activeSlide
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => setActiveSlide(slideIdx)}
+                  className={`px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors ${
+                    isActive
+                      ? 'bg-signal text-ink font-semibold'
+                      : 'text-dim hover:text-signal border-b border-bone/15 hover:border-signal'
+                  }`}
+                >
+                  {String(slideIdx + 1).padStart(2, '0')} · {label}
+                </button>
+              )
+            })}
+          </div>
+        )}
       </div>
 
       {/* Open Editorial Details Column */}

@@ -6,8 +6,8 @@ export const personalInfo = {
   email: 'nerellapavithra2005@gmail.com',
   phone: '+91 79817 85245',
   summary:
-    'Entry-level Data Analyst and Computer Engineering student combining Python, MySQL, Power BI, and Excel analytics with practical software and deep learning systems.',
-  highlights: ['Python & MySQL', 'Power BI & Excel', 'Deep Learning & FastAPI', 'B.E. CGPA 8.26'],
+    'Entry-level Data Analyst and Computer Engineering student combining Python, MySQL, Power BI, DAX, and Excel analytics with practical software and deep learning systems.',
+  highlights: ['Python & MySQL', 'Power BI, DAX & Excel', 'Deep Learning & FastAPI', 'B.E. CGPA 8.26'],
 }
 
 export const academy = {
@@ -32,10 +32,10 @@ export const aboutContent = {
   label: '01 / About',
   heading: 'Turning raw data and engineering fundamentals into clear insights and intelligent systems.',
   paragraph:
-    'I am a Computer Engineering student (B.E. CGPA: 8.26) and aspiring Data Analyst undergoing placement training at TAP Academy. My work brings together MySQL data extraction, exploratory analysis with Python, Pandas, and NumPy, and Power BI & Excel reporting—alongside software and deep learning builds in browser privacy and phishing detection.',
+    'I am a Computer Engineering student (B.E. CGPA: 8.26) and aspiring Data Analyst undergoing placement training at TAP Academy. My work brings together MySQL data extraction, exploratory analysis with Python, Pandas, and NumPy, and Power BI (DAX & Power Query) & Excel dashboards—alongside software and deep learning builds in browser privacy and phishing detection.',
   stats: [
     { value: 8, suffix: '.26', label: 'B.E. CGPA' },
-    { value: 2, suffix: '', label: 'Featured Projects' },
+    { value: 3, suffix: '', label: 'Featured Projects' },
     { value: 4, suffix: '', label: 'Core Skill Domains' },
   ],
 }
@@ -47,11 +47,11 @@ export const skillGroups = [
   },
   {
     title: 'Python & Data Analytics',
-    skills: ['Python', 'Pandas', 'NumPy', 'Data Cleaning', 'Exploratory Analysis (EDA)'],
+    skills: ['Python', 'Pandas', 'NumPy', 'Statistics', 'Data Cleaning', 'Exploratory Analysis (EDA)'],
   },
   {
     title: 'BI & Reporting',
-    skills: ['Power BI', 'Advanced Excel', 'Interactive Dashboards', 'Trend Analysis', 'KPI Scorecards'],
+    skills: ['Power BI', 'DAX', 'Power Query', 'Advanced Excel', 'Interactive Dashboards', 'Data Visualization'],
   },
   {
     title: 'Engineering & Deep Learning',
@@ -82,6 +82,19 @@ export const projects = [
     liveUrl: '',
     codeUrl: '',
   },
+  {
+    id: 'project-3',
+    shortLabel: 'Customer Behavior · Power BI',
+    title: 'Customer Behavior and Marketing Analytics Dashboard',
+    year: '2026',
+    lightCanvas: true,
+    slideLabels: ['Overview', 'Spending', 'Segments'],
+    description:
+      'Built a 3-page interactive Power BI dashboard analyzing 8,068 customers across demographics, spending behavior, and customer segments. Created DAX measures including High Spender % to identify high-value professions and segments such as Lawyers, Executives, and Segments B and C.',
+    tags: ['Power BI', 'DAX', 'Power Query', 'Data Visualization', 'Customer Analytics'],
+    liveUrl: '',
+    codeUrl: '',
+  },
 ]
 
 export const socialLinks = [
@@ -104,7 +117,7 @@ export const emailjsConfig = {
 
 export const journeySteps = [
   {
-    period: '2025 — PRESENT',
+    period: 'JUNE 2026 — PRESENT',
     role: 'Data Analytics with AI Trainee',
     organization: 'TAP Academy',
     location: 'Bangalore, India',
