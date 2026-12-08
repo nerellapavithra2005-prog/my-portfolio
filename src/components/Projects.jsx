@@ -52,7 +52,7 @@ function ProjectRow({ project, index }) {
         <div
           data-cursor="hot"
           onMouseMove={updateSpotlight}
-          className="group/img relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 shrink-0"
+          className="group/img relative w-72 h-72 sm:w-80 sm:h-80 md:w-[340px] md:h-[340px] shrink-0"
         >
           {/* Outer violet glow */}
           <div
@@ -71,19 +71,22 @@ function ProjectRow({ project, index }) {
           {/* Thin inner ring */}
           <div className="absolute inset-[6px] rounded-full border border-bone/10 group-hover/img:border-signal/40 pointer-events-none z-20 transition-colors duration-300" />
 
-          {/* Circular image frame with cursor-following highlight (never obscures image) */}
-          <div
-            className={`absolute inset-[3px] rounded-full overflow-hidden ${
-              project.lightCanvas ? 'bg-[#f5f6f7]' : 'bg-ink'
-            }`}
-          >
+          {/* Circular image frame — unified dark background across all projects */}
+          <div className="absolute inset-[3px] rounded-full overflow-hidden flex items-center justify-center bg-ink">
             {coverSrc ? (
               <img
                 src={coverSrc}
                 alt={project.title}
-                className={`w-full h-full object-center opacity-100 group-hover/img:scale-105 group-hover/img:brightness-115 transition-all duration-500 ease-out ${
-                  project.lightCanvas ? 'object-contain p-3' : 'object-cover'
-                }`}
+                style={
+                  project.lightCanvas
+                    ? { filter: 'invert(0.96) hue-rotate(175deg) saturate(1.15) contrast(1.06)' }
+                    : undefined
+                }
+                className={
+                  project.lightCanvas
+                    ? 'w-[84%] h-auto max-h-[84%] object-contain group-hover/img:brightness-115 transition-all duration-300 ease-out'
+                    : 'w-full h-full object-cover object-center opacity-100 group-hover/img:brightness-115 transition-all duration-300 ease-out'
+                }
               />
             ) : (
               <div className="w-full h-full hud-grid flex items-center justify-center font-mono text-sm tracking-widest text-dim uppercase">

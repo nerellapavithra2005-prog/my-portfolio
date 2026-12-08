@@ -6,8 +6,8 @@ export const personalInfo = {
   email: 'nerellapavithra2005@gmail.com',
   phone: '+91 79817 85245',
   summary:
-    'Entry-level Data Analyst and Computer Engineering student combining Python, MySQL, Power BI, DAX, and Excel analytics with practical software and deep learning systems.',
-  highlights: ['Python & MySQL', 'Power BI, DAX & Excel', 'Deep Learning & FastAPI', 'B.E. CGPA 8.26'],
+    'Turning raw datasets into clear patterns, actionable insights, and decision-ready reports.',
+  highlights: ['Python & Pandas', 'MySQL & SQL', 'Power BI, DAX & Excel', 'B.E. CGPA 8.26'],
 }
 
 export const academy = {
@@ -25,14 +25,14 @@ export const navLinks = [
 ]
 
 export const footerContent = {
-  tagline: 'Data Analytics & Engineering Portfolio · All Rights Reserved',
+  tagline: 'Data Analytics Portfolio · All Rights Reserved',
 }
 
 export const aboutContent = {
   label: '01 / About',
-  heading: 'Turning raw data and engineering fundamentals into clear insights and intelligent systems.',
+  heading: 'Turning raw data into clear insights, structured queries, and interactive dashboards.',
   paragraph:
-    'I am a Computer Engineering student (B.E. CGPA: 8.26) and aspiring Data Analyst undergoing placement training at TAP Academy. My work brings together MySQL data extraction, exploratory analysis with Python, Pandas, and NumPy, and Power BI (DAX & Power Query) & Excel dashboards—alongside software and deep learning builds in browser privacy and phishing detection.',
+    'I am a Computer Engineering graduate (B.E. CGPA: 8.26) undergoing placement training in Data Analytics with AI at TAP Academy. My hands-on workflow covers SQL extraction in MySQL, data cleaning and exploratory analysis with Python, Pandas, and NumPy, and building interactive Power BI (DAX & Power Query) and Excel dashboards.',
   stats: [
     { value: 8, suffix: '.26', label: 'B.E. CGPA' },
     { value: 3, suffix: '', label: 'Featured Projects' },
@@ -42,20 +42,26 @@ export const aboutContent = {
 
 export const skillGroups = [
   {
-    title: 'Database & SQL',
-    skills: ['MySQL', 'SQL Queries', 'Data Extraction', 'Filtering & Aggregation', 'Joins'],
+    title: 'Programming',
+    skills: ['Python'],
   },
   {
-    title: 'Python & Data Analytics',
-    skills: ['Python', 'Pandas', 'NumPy', 'Statistics', 'Data Cleaning', 'Exploratory Analysis (EDA)'],
+    title: 'Database',
+    skills: ['MySQL', 'SQL'],
   },
   {
-    title: 'BI & Reporting',
-    skills: ['Power BI', 'DAX', 'Power Query', 'Advanced Excel', 'Interactive Dashboards', 'Data Visualization'],
+    title: 'Data Analytics',
+    skills: ['Excel', 'Power BI', 'DAX', 'Power Query', 'Pandas', 'NumPy', 'Statistics'],
   },
   {
-    title: 'Engineering & Deep Learning',
-    skills: ['Object-Oriented Programming (OOP)', 'Data Structures', 'Transformers', 'FastAPI', 'ONNX', 'Electron'],
+    title: 'Core Concepts',
+    skills: [
+      'Data Cleaning',
+      'Exploratory Data Analysis (EDA)',
+      'Data Visualization',
+      'Object-Oriented Programming (OOP)',
+      'Data Structures',
+    ],
   },
 ]
 
@@ -105,8 +111,8 @@ export const socialLinks = [
 
 export const contactContent = {
   label: '05 / Contact',
-  heading: 'Let’s turn data and engineering into real impact.',
-  note: 'Open to entry-level Data Analyst and Software Engineering roles in Hyderabad or Bangalore. Reach out via email, phone, or the form below.',
+  heading: 'Let’s turn raw data into real business decisions.',
+  note: 'Open to entry-level Data Analyst and Business Intelligence roles in Hyderabad or Bangalore. Reach out via email, phone, or the form below.',
 }
 
 export const emailjsConfig = {

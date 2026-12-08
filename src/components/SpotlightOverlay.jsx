@@ -5,7 +5,7 @@
 export default function SpotlightOverlay({ variant = 'row' }) {
   const gradient =
     variant === 'circle'
-      ? 'radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), rgba(168, 85, 247, 0.22), transparent 65%)'
+      ? 'radial-gradient(155px circle at var(--mx, 50%) var(--my, 50%), rgba(168, 85, 247, 0.28), transparent 68%)'
       : 'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(168, 85, 247, 0.14), transparent 72%)'
 
   const visibility =
