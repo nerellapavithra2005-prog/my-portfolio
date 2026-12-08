@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-SITE-URL/sitemap.xml
+Sitemap: https://pavithranerella28-art.github.io/nerella-pavithra-portfolio/sitemap.xml

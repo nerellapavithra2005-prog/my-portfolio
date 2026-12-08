@@ -2,7 +2,7 @@
 
 A dark, technical, motion-led developer portfolio in the "Signal HUD" aesthetic showcasing data analytics projects, interactive dashboards, and telemetry workflows.
 
-**Live site:** https://YOUR-SITE-URL/
+**Live site:** https://pavithranerella28-art.github.io/nerella-pavithra-portfolio/
 
 ## Tech Stack
 - **React 19** — Component-driven reactive user interface
