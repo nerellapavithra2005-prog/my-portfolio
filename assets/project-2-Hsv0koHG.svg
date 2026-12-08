@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#221040"/>
+      <stop offset="100%" stop-color="#08090c"/>
+    </radialGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur1"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+
+  <!-- High-contrast dark background -->
+  <rect width="600" height="600" fill="url(#bg2)"/>
+
+  <!-- Ambient violet & cyan glow blobs -->
+  <ellipse cx="220" cy="270" rx="175" ry="145" fill="url(#glow1)" filter="url(#blur1)"/>
+  <ellipse cx="385" cy="340" rx="150" ry="125" fill="url(#glow2)" filter="url(#blur1)"/>
+
+  <!-- Crisp HUD concentric rings -->
+  <circle cx="300" cy="300" r="245" fill="none" stroke="rgba(168,85,247,0.28)" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <circle cx="300" cy="300" r="195" fill="none" stroke="rgba(6,182,212,0.22)" stroke-width="1.5"/>
+
+  <!-- High-contrast Accuracy badge (cyan accent like original, ~70% accuracy) -->
+  <rect x="195" y="102" rx="4" width="210" height="72" fill="rgba(10,10,18,0.92)" stroke="#06b6d4" stroke-width="2"/>
+  <text x="300" y="128" font-family="monospace" font-size="14" font-weight="bold" fill="#22d3ee" text-anchor="middle" letter-spacing="2.5">ACCURACY</text>
+  <text x="300" y="162" font-family="monospace" font-size="30" fill="#ffffff" text-anchor="middle" font-weight="bold">~70%</text>
+
+  <!-- Bold, high-contrast neural network edges -->
+  <g fill="none">
+    <!-- Layer 1 -> Layer 2 (violet) -->
+    <line x1="145" y1="245" x2="245" y2="225" stroke="rgba(168,85,247,0.75)" stroke-width="2.5"/>
+    <line x1="145" y1="245" x2="245" y2="305" stroke="rgba(168,85,247,0.75)" stroke-width="2.5"/>
+    <line x1="145" y1="245" x2="245" y2="385" stroke="rgba(168,85,247,0.45)" stroke-width="2"/>
+    <line x1="145" y1="315" x2="245" y2="225" stroke="rgba(168,85,247,0.55)" stroke-width="2"/>
+    <line x1="145" y1="315" x2="245" y2="305" stroke="rgba(192,132,252,0.85)" stroke-width="2.8"/>
+    <line x1="145" y1="315" x2="245" y2="385" stroke="rgba(168,85,247,0.75)" stroke-width="2.5"/>
+    <line x1="145" y1="385" x2="245" y2="305" stroke="rgba(168,85,247,0.5)" stroke-width="2"/>
+    <line x1="145" y1="385" x2="245" y2="385" stroke="rgba(168,85,247,0.75)" stroke-width="2.5"/>
+
+    <!-- Layer 2 -> Layer 3 (cyan) -->
+    <line x1="245" y1="225" x2="350" y2="258" stroke="rgba(6,182,212,0.8)" stroke-width="2.5"/>
+    <line x1="245" y1="225" x2="350" y2="352" stroke="rgba(6,182,212,0.45)" stroke-width="2"/>
+    <line x1="245" y1="305" x2="350" y2="258" stroke="rgba(6,182,212,0.8)" stroke-width="2.8"/>
+    <line x1="245" y1="305" x2="350" y2="352" stroke="rgba(6,182,212,0.8)" stroke-width="2.8"/>
+    <line x1="245" y1="385" x2="350" y2="258" stroke="rgba(6,182,212,0.45)" stroke-width="2"/>
+    <line x1="245" y1="385" x2="350" y2="352" stroke="rgba(6,182,212,0.8)" stroke-width="2.5"/>
+
+    <!-- Layer 3 -> Output (green for SAFE, red for PHISH) -->
+    <line x1="350" y1="258" x2="445" y2="265" stroke="rgba(34,197,94,0.9)" stroke-width="3"/>
+    <line x1="350" y1="352" x2="445" y2="265" stroke="rgba(34,197,94,0.5)" stroke-width="2.2"/>
+    <line x1="350" y1="258" x2="445" y2="348" stroke="rgba(239,68,68,0.5)" stroke-width="2.2"/>
+    <line x1="350" y1="352" x2="445" y2="348" stroke="rgba(239,68,68,0.92)" stroke-width="3"/>
+  </g>
+
+  <!-- Layer 1 nodes (violet) -->
+  <circle cx="145" cy="245" r="14" fill="#1b0c33" stroke="#a855f7" stroke-width="2.5"/>
+  <circle cx="145" cy="245" r="6" fill="#c084fc"/>
+  <circle cx="145" cy="315" r="14" fill="#1b0c33" stroke="#a855f7" stroke-width="2.5"/>
+  <circle cx="145" cy="315" r="6" fill="#c084fc"/>
+  <circle cx="145" cy="385" r="14" fill="#1b0c33" stroke="#a855f7" stroke-width="2.5"/>
+  <circle cx="145" cy="385" r="6" fill="#c084fc"/>
+
+  <!-- Layer 2 nodes (violet) -->
+  <circle cx="245" cy="225" r="14" fill="#1b0c33" stroke="#a855f7" stroke-width="2.5"/>
+  <circle cx="245" cy="225" r="6" fill="#c084fc"/>
+  <circle cx="245" cy="305" r="14" fill="#1b0c33" stroke="#a855f7" stroke-width="2.5"/>
+  <circle cx="245" cy="305" r="6" fill="#c084fc"/>
+  <circle cx="245" cy="385" r="14" fill="#1b0c33" stroke="#a855f7" stroke-width="2.5"/>
+  <circle cx="245" cy="385" r="6" fill="#c084fc"/>
+
+  <!-- Layer 3 nodes (cyan) -->
+  <circle cx="350" cy="258" r="15" fill="#0a1a2e" stroke="#06b6d4" stroke-width="2.5"/>
+  <circle cx="350" cy="258" r="6.5" fill="#22d3ee"/>
+  <circle cx="350" cy="352" r="15" fill="#0a1a2e" stroke="#06b6d4" stroke-width="2.5"/>
+  <circle cx="350" cy="352" r="6.5" fill="#22d3ee"/>
+
+  <!-- Output nodes (green SAFE, red PHISH) -->
+  <circle cx="445" cy="265" r="17" fill="#0c2618" stroke="#22c55e" stroke-width="3"/>
+  <circle cx="445" cy="265" r="7.5" fill="#4ade80"/>
+  <circle cx="445" cy="348" r="17" fill="#2b0c12" stroke="#ef4444" stroke-width="3"/>
+  <circle cx="445" cy="348" r="7.5" fill="#f87171"/>
+
+  <!-- High-contrast SAFE (green) and PHISHING (red) badges -->
+  <rect x="415" y="216" rx="3" width="60" height="22" fill="rgba(16,42,24,0.92)" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="445" y="231" font-family="monospace" font-size="12" font-weight="bold" fill="#4ade80" text-anchor="middle" letter-spacing="1.5">SAFE</text>
+
+  <rect x="401" y="374" rx="3" width="88" height="22" fill="rgba(45,12,18,0.92)" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="445" y="389" font-family="monospace" font-size="12" font-weight="bold" fill="#f87171" text-anchor="middle" letter-spacing="1.2">PHISHING</text>
+
+  <!-- Clear bottom stack tag inside safe zone -->
+  <text x="300" y="460" font-family="monospace" font-size="13" font-weight="bold" fill="#d8b4fe" text-anchor="middle" letter-spacing="2">PYTHON · EDA · ONNX</text>
+</svg>
