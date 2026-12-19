@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nerellapavithra2005-prog.github.io/my-portfolio/sitemap.xml
