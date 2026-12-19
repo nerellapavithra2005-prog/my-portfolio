@@ -5,7 +5,7 @@ const STATUS_MESSAGES = [
   'ROLE: DATA ANALYST',
   'STATUS: OPEN TO ROLES',
   'LOC: HYDERABAD / BANGALORE',
-  'STACK: PYTHON · SQL · POWER BI',
+  'STACK: PYTHON · SQL · POWER BI · TABLEAU',
 ]
 
 export default function Hud() {

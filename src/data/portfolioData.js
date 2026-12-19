@@ -7,7 +7,7 @@ export const personalInfo = {
   phone: '+91 79817 85245',
   summary:
     'Turning raw datasets into clear patterns, actionable insights, and decision-ready reports.',
-  highlights: ['Python & Pandas', 'MySQL & SQL', 'Power BI, DAX & Excel', 'B.E. CGPA 8.26'],
+  highlights: ['Python & Pandas', 'MySQL & SQL', 'Power BI, Tableau & Excel', 'B.E. CGPA 8.26'],
 }
 
 export const academy = {
@@ -32,7 +32,7 @@ export const aboutContent = {
   label: '01 / About',
   heading: 'Turning raw data into clear insights, structured queries, and interactive dashboards.',
   paragraph:
-    'I am a Computer Engineering graduate (B.E. CGPA: 8.26) undergoing placement training in Data Analytics with AI at TAP Academy. My hands-on workflow covers SQL extraction in MySQL, data cleaning and exploratory analysis with Python, Pandas, and NumPy, and building interactive Power BI (DAX & Power Query) and Excel dashboards.',
+    'I am a Computer Engineering graduate (B.E. CGPA: 8.26) undergoing placement training in Data Analytics with AI at TAP Academy. My hands-on workflow covers SQL extraction in MySQL, data cleaning and exploratory analysis with Python, Pandas, and NumPy, and building interactive Power BI (DAX & Power Query), Tableau, and Excel dashboards.',
   stats: [
     { value: 8, suffix: '.26', label: 'B.E. CGPA' },
     { value: 3, suffix: '', label: 'Featured Projects' },
@@ -51,7 +51,7 @@ export const skillGroups = [
   },
   {
     title: 'Data Analytics',
-    skills: ['Excel', 'Power BI', 'DAX', 'Power Query', 'Pandas', 'NumPy', 'Statistics'],
+    skills: ['Excel', 'Power BI', 'Tableau', 'DAX', 'Power Query', 'Pandas', 'NumPy', 'Statistics'],
   },
   {
     title: 'Core Concepts',
@@ -128,7 +128,7 @@ export const journeySteps = [
     organization: 'TAP Academy',
     location: 'Bangalore, India',
     description:
-      'Practical training in Python, MySQL, Excel, and Power BI for data analysis and visualization. Hands-on exploratory data analysis with Pandas and NumPy, SQL extraction, and building interactive business intelligence reports.',
+      'Practical training in Python, MySQL, Excel, Power BI, and Tableau for data analysis and visualization. Hands-on exploratory data analysis with Pandas and NumPy, SQL extraction, and building interactive business intelligence reports.',
   },
   {
     period: '2023 — 2026',
